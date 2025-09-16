@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Expiry Notes - Smart Expiry Date Management</title>
+    <meta name="description" content="Professional expiry tracking app. Smart reminders for fresh, safe living. Manage food, medicine, and household items with intelligent notifications.">
+    <meta name="keywords" content="expiry tracking, reminder app, food safety, medicine management, household assistant">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Expiry Notes - Smart Expiry Date Management">
+    <meta property="og:description" content="Never miss another expiry date. Track food, medicine, and household items with intelligent reminders.">
+    <meta property="og:image" content="https://your-username.github.io/expiry-notes-page/launcher.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Expiry Notes - Smart Expiry Date Management">
+    <meta property="twitter:description" content="Never miss another expiry date. Track food, medicine, and household items with intelligent reminders.">
+    
+    <link rel="icon" type="image/png" href="launcher.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8B5CF6;
+            --secondary-color: #6366F1;
+            --accent-color: #A855F7;
+            --warning-color: #F59E0B;
+            --success-color: #10B981;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --background: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #A855F7 100%);
+            --gradient-secondary: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #8B5CF6 100%);
+            --gradient-purple: linear-gradient(135deg, #A855F7 0%, #8B5CF6 50%, #6366F1 100%);
+            --shadow-light: 0 4px 6px rgba(139, 92, 246, 0.1);
+            --shadow-medium: 0 10px 25px rgba(139, 92, 246, 0.15);
+            --shadow-strong: 0 20px 40px rgba(139, 92, 246, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--card-bg);
+            border-radius: 50px;
+            box-shadow: var(--shadow-medium);
+            overflow: hidden;
+        }
+
+        .language-toggle button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+            border-radius: 50px;
+            position: relative;
+        }
+
+        .language-toggle button.active {
+            background: var(--primary-color) !important;
+            color: white !important;
+        }
+
+        .language-toggle button:hover {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.1)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="300" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-primary {
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: #1a1a1a;
+            border-radius: 30px;
+            box-shadow: var(--shadow-strong);
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+            padding: 8px;
+            border: 2px solid #333;
+        }
+
+        .phone-screen-container {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+        }
+
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .phone-screen {
+            background: var(--gradient-secondary);
+            margin: 15px;
+            height: calc(100% - 30px);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            color: white;
+        }
+
+        .app-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        /* Hidden class for language switching */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .language-toggle {
+                top: 10px;
+                right: 10px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .phone-mockup {
+                width: 250px;
+                height: 500px;
+                padding: 6px;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button onclick="switchLanguage('en')" id="btn-en" class="active">EN</button>
+        <button onclick="switchLanguage('zh')" id="btn-zh">中文</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="lang-en">Never Miss Another Expiry Date</h1>
+                <h1 class="lang-zh hidden">告别过期烦恼</h1>
+                
+                <p class="subtitle lang-en">Professional expiry tracking app with smart reminders. Manage food, medicine, and household items for fresh, safe living.</p>
+                <p class="subtitle lang-zh hidden">专业保质期管理工具，智能提醒系统确保您和家人的健康安全。</p>
+                
+                <div class="cta-buttons">
+                    <a href="#features" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        <span class="lang-en">Explore Features</span>
+                        <span class="lang-zh hidden">探索功能</span>
+                    </a>
+                    <a href="#download" class="btn btn-secondary">
+                        <i class="fas fa-download"></i>
+                        <span class="lang-en">Download Free</span>
+                        <span class="lang-zh hidden">免费下载</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen-container">
+                        <img src="IMG_20250812_180936.jpg" 
+                             alt="Expiry Notes App Screenshot" 
+                             style="width: 100%; height: 100%; object-fit: cover; border-radius: 22px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="padding: 100px 0; background: #FFFFFF;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 class="lang-en" style="font-size: 2.5rem; font-weight: 700; color: #1F2937; margin-bottom: 15px;">Powerful Features</h2>
+                <h2 class="lang-zh hidden" style="font-size: 2.5rem; font-weight: 700; color: #1F2937; margin-bottom: 15px;">强大功能</h2>
+                
+                <p class="lang-en" style="font-size: 1.1rem; color: #6B7280; max-width: 600px; margin: 0 auto;">Smart tracking, timely reminders, zero waste. Your ultimate expiry date companion.</p>
+                <p class="lang-zh hidden" style="font-size: 1.1rem; color: #6B7280; max-width: 600px; margin: 0 auto;">智能追踪，及时提醒，零浪费。您的终极保质期伴侣。</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+                <div style="background: #FFFFFF; padding: 40px 30px; border-radius: 20px; box-shadow: 0 4px 6px rgba(139, 92, 246, 0.1); text-align: center; border: 1px solid rgba(139, 92, 246, 0.15);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #A855F7 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; color: white;">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3 class="lang-en" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #1F2937;">Smart Notifications</h3>
+                    <h3 class="lang-zh hidden" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #1F2937;">智能通知</h3>
+                    
+                    <p class="lang-en" style="color: #6B7280; line-height: 1.6;">Multi-level alerts ensure you never miss expiry dates. Get notified 7 days, 3 days, 1 day before and on expiry day.</p>
+                    <p class="lang-zh hidden" style="color: #6B7280; line-height: 1.6;">多级提醒确保您永不错过过期日期。提前7天、3天、1天及当天到期提醒。</p>
+                </div>
+                
+                <div style="background: #FFFFFF; padding: 40px 30px; border-radius: 20px; box-shadow: 0 4px 6px rgba(139, 92, 246, 0.1); text-align: center; border: 1px solid rgba(139, 92, 246, 0.15);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #A855F7 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; color: white;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="lang-en" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #1F2937;">Privacy First</h3>
+                    <h3 class="lang-zh hidden" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #1F2937;">隐私优先</h3>
+                    
+                    <p class="lang-en" style="color: #6B7280; line-height: 1.6;">All data stored locally on your device. No cloud sync means your personal information stays private and secure.</p>
+                    <p class="lang-zh hidden" style="color: #6B7280; line-height: 1.6;">所有数据存储在您的设备本地。无云同步意味着您的个人信息保持私密和安全。</p>
+                </div>
+
+                <div style="background: #FFFFFF; padding: 40px 30px; border-radius: 20px; box-shadow: 0 4px 6px rgba(139, 92, 246, 0.1); text-align: center; border: 1px solid rgba(139, 92, 246, 0.15);">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #A855F7 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 24px; color: white;">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3 class="lang-en" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #1F2937;">Visual Analytics</h3>
+                    <h3 class="lang-zh hidden" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; color: #1F2937;">可视化分析</h3>
+                    
+                    <p class="lang-en" style="color: #6B7280; line-height: 1.6;">Interactive charts show expiry status distribution and trends. Optimize your purchasing and consumption patterns.</p>
+                    <p class="lang-zh hidden" style="color: #6B7280; line-height: 1.6;">交互式图表显示过期状态分布和趋势。优化您的购买和消费模式。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" style="padding: 80px 0; background: linear-gradient(135deg, #1F2937 0%, #374151 100%); color: white; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <h2 class="lang-en" style="font-size: 2.5rem; margin-bottom: 20px;">Download Expiry Notes</h2>
+            <h2 class="lang-zh hidden" style="font-size: 2.5rem; margin-bottom: 20px;">下载保质期备忘录</h2>
+            
+            <p class="lang-en" style="font-size: 1.1rem; margin-bottom: 40px; opacity: 0.9;">Available for Android and iOS. Start managing your expiry dates today!</p>
+            <p class="lang-zh hidden" style="font-size: 1.1rem; margin-bottom: 40px; opacity: 0.9;">支持Android和iOS。今天就开始管理您的过期日期！</p>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="https://play.google.com/store/apps/details?id=com.bitart.expiry_notes" target="_blank" style="background: #FFFFFF; color: #1F2937; padding: 15px 30px; border-radius: 15px; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);">
+                    <i class="fab fa-google-play"></i>
+                    <div>
+                        <div style="font-size: 12px; opacity: 0.7;" class="lang-en">GET IT ON</div>
+                        <div style="font-size: 12px; opacity: 0.7;" class="lang-zh hidden">下载于</div>
+                        <div style="font-size: 16px;">Google Play</div>
+                    </div>
+                </a>
+                <a href="#" onclick="showIOSAlert()" style="background: #FFFFFF; color: #1F2937; padding: 15px 30px; border-radius: 15px; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);">
+                    <i class="fab fa-apple"></i>
+                    <div>
+                        <div style="font-size: 12px; opacity: 0.7;" class="lang-en">Download on the</div>
+                        <div style="font-size: 12px; opacity: 0.7;" class="lang-zh hidden">下载于</div>
+                        <div style="font-size: 16px;">App Store</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #1F2937; color: rgba(255, 255, 255, 0.8); padding: 60px 0 30px;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px; font-weight: 600;" class="lang-en">Product</h3>
+                    <h3 style="color: white; margin-bottom: 20px; font-weight: 600;" class="lang-zh hidden">产品</h3>
+                    <a href="#features" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-en">Features</a>
+                    <a href="#features" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-zh hidden">功能特色</a>
+                    <a href="#download" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-en">Download</a>
+                    <a href="#download" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-zh hidden">下载应用</a>
+                </div>
+                
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px; font-weight: 600;" class="lang-en">Legal</h3>
+                    <h3 style="color: white; margin-bottom: 20px; font-weight: 600;" class="lang-zh hidden">法律</h3>
+                    <a href="https://chenzhi202505.github.io/expiry-notes-legal-docs/privacy_policy_en.html" target="_blank" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-en">Privacy Policy</a>
+                    <a href="https://chenzhi202505.github.io/expiry-notes-legal-docs/privacy_policy.html" target="_blank" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-zh hidden">隐私政策</a>
+                    <a href="https://chenzhi202505.github.io/expiry-notes-legal-docs/user_agreement_en.html" target="_blank" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-en">Terms of Service</a>
+                    <a href="https://chenzhi202505.github.io/expiry-notes-legal-docs/user_agreement.html" target="_blank" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-zh hidden">用户协议</a>
+                </div>
+                
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px; font-weight: 600;" class="lang-en">Support</h3>
+                    <h3 style="color: white; margin-bottom: 20px; font-weight: 600;" class="lang-zh hidden">支持</h3>
+                    <a href="mailto:chenzhi202505@gmail.com" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-en">Contact Us</a>
+                    <a href="mailto:chenzhi202505@gmail.com" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; display: block; margin-bottom: 10px;" class="lang-zh hidden">联系我们</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1); opacity: 0.7;">
+                <p>&copy; 2025 Expiry Notes. <span class="lang-en">All rights reserved.</span><span class="lang-zh hidden">保留所有权利。</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching functionality
+        let currentLanguage = 'en';
+
+        // iOS alert function
+        function showIOSAlert() {
+            const messages = {
+                'en': 'iOS version is under development. Stay tuned!',
+                'zh': 'iOS版本努力研发中，敬请期待！'
+            };
+            alert(messages[currentLanguage] || messages['en']);
+        }
+
+        function switchLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update button states
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+            
+            // Hide all language elements
+            document.querySelectorAll('.lang-en, .lang-zh').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Show selected language elements
+            document.querySelectorAll('.lang-' + lang).forEach(el => {
+                el.classList.remove('hidden');
+            });
+
+            // Update page title
+            const titles = {
+                'en': 'Expiry Notes - Smart Expiry Date Management',
+                'zh': '保质期备忘录 - 智能保质期管理'
+            };
+            document.getElementById('page-title').textContent = titles[lang];
+            document.title = titles[lang];
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize default language
+        switchLanguage('en');
+    </script>
+</body>
+</html>
